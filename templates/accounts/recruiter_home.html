@@ -1,0 +1,38 @@
+{% extends 'projectview/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Recruiter Dashboard</h2>
+            <h5 class="text-muted">Welcome, {{ profile.first_name }} from {{ profile.company_name }}!</h5>
+        </div>
+    </div>
+
+    <div class="card bg-light p-4 mb-4 text-center">
+        <h4>Ready to find top talent?</h4>
+        <p>Post a new project challenge to engage with skilled candidates.</p>
+        <div class="mt-2">
+            <a href="{% url 'create_project' %}" class="btn btn-primary btn-lg">Create New Project Challenge</a>
+        </div>
+    </div>
+
+    <h3 class="mt-5">Your Posted Projects</h3>
+    <hr>
+    <div class="list-group">
+        {% for project in projects %}
+            <a href="{% url 'project_challenge_page' project.id %}" class="list-group-item list-group-item-action flex-column align-items-start">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ project.title }}</h5>
+                    <small>Deadline: {{ project.deadline }}</small>
+                </div>
+                <p class="mb-1">{{ project.description|truncatewords:25 }}</p>
+            </a>
+        {% empty %}
+            <div class="list-group-item">
+                <p class="mb-1">You have not created any project challenges yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

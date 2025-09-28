@@ -1,0 +1,22 @@
+{% extends 'projectview/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Project Submissions</h2>
+    <p>Below are the submissions for this project challenge.</p>
+    <div class="list-group">
+        {% for sub in submissions %}
+        <div class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ sub.fileName }}</h5>
+                <small>Submitted: {{ sub.submittedAt }}</small>
+            </div>
+            <p class="mb-1">Candidate ID: {{ sub.candidateId }}</p>
+            <a href="{% url 'download_submission' sub.id %}" class="btn btn-success btn-sm mt-2">Download File</a>
+        </div>
+        {% empty %}
+        <div class="list-group-item">No submissions yet.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

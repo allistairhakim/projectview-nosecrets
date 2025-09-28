@@ -1,0 +1,44 @@
+{% extends 'projectview/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h3>{{ project.title }}</h3>
+            <p class="text-muted">Submission Deadline: {{ project.deadline }}</p>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Project Brief</h5>
+            <p>{{ project.description|linebreaks }}</p>
+        </div>
+    </div>
+
+    {% if is_candidate %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4>Submit Your Work</h4>
+            </div>
+            <div class="card-body">
+                {% if submission_exists %}
+                <div class="alert alert-warning" role="alert">
+                    ⚠️ You have already submitted to this challenge. Submitting again will <strong>overwrite</strong> your previous submission.
+                </div>
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="projectFile" class="form-label">Upload your project files (zip file of repository containing a Dockerfile to build your repository)</label>
+                        <input class="form-control" type="file" id="projectFile" name="project_file" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Submit Project</button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-4" role="alert">
+            You must be signed in as a <strong>Candidate</strong> to submit to this project challenge.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

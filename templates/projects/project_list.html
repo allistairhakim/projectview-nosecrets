@@ -1,0 +1,31 @@
+{% extends 'projectview/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Available Project Challenges</h2>
+        <a href="{% url 'create_project' %}" class="btn btn-primary">Create New Project</a>
+    </div>
+
+    <div class="row">
+        {% for project in projects %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ project.title }}</h5>
+                    <p class="card-text flex-grow-1">{{ project.description|truncatewords:20 }}</p>
+                    <p class="card-text"><small class="text-muted">Deadline: {{ project.deadline }}</small></p>
+                    <a href="{% url 'project_challenge_page' project.id %}" class="btn btn-outline-primary mt-auto">View Challenge</a>
+
+                    {% if request.session.firebase_uid and not is_candidate %}
+                        <a href="{% url 'view_submissions' project.id %}" class="btn btn-success mt-2">View Submissions</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No project challenges are available at the moment.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

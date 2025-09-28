@@ -1,0 +1,15 @@
+{% extends 'projectview/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Create a New Project Challenge</h2>
+    <p>Fill out the details below to create a new challenge for candidates.</p>
+    <div class="card p-4">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary mt-3">Create Project</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

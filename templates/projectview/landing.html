@@ -1,0 +1,34 @@
+{% extends 'projectview/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Hero Section -->
+    <div class="p-5 mb-4 bg-light rounded-3 text-center">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Find Your Next Great Hire or Job</h1>
+            <p class="fs-4 col-md-8 mx-auto">
+                Connecting talented professionals with innovative companies. Whether you're seeking a new opportunity or looking to build a great team, you've come to the right place.
+            </p>
+            <a class="btn btn-primary btn-lg mt-3" href="{% url 'register' %}" role="button">Get Started Today</a>
+        </div>
+    </div>
+
+    <!-- Call to Action Sections -->
+    <div class="row align-items-md-stretch">
+        <div class="col-md-6 mb-4">
+            <div class="h-100 p-5 text-white bg-dark rounded-3">
+                <h2>For Candidates</h2>
+                <p>Create your profile, upload your resume, and get discovered by top companies. Your dream job is just a few clicks away.</p>
+                <a href="{% url 'register' %}" class="btn btn-outline-light">Sign Up as a Candidate</a>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="h-100 p-5 bg-body-secondary border rounded-3">
+                <h2>For Recruiters</h2>
+                <p>Access a diverse pool of qualified candidates. Post job openings and find the perfect fit for your team efficiently.</p>
+                <a href="{% url 'register' %}" class="btn btn-outline-secondary">Join as a Recruiter</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
